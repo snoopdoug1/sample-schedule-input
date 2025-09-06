@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNR Basketball Registration Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .section { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .section h2 { color: #2c5aa0; margin-top: 0; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 15px; }
+        .checkbox-item { display: flex; align-items: center; }
+        .checkbox-item input { width: auto; margin-right: 8px; }
+        .add-button { background: #4CAF50; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; }
+        .remove-button { background: #f44336; color: white; padding: 4px 8px; border: none; border-radius: 4px; cursor: pointer; }
+        .required { color: red; }
+    </style>
+</head>
+<body>
+    <h1>CNR Basketball Fall 2025 Registration</h1>
+
+    <form id="basketballRegistration">
+        <!-- Section 1: Basic Team Info -->
+        <div class="section">
+            <h2>1. Basic Team Information</h2>
+
+            <div class="form-group">
+                <label for="teamName">Team Name <span class="required">*</span></label>
+                <input type="text" id="teamName" name="teamName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gradeLevel">Grade Level <span class="required">*</span></label>
+                <select id="gradeLevel" name="gradeLevel" required>
+                    <option value="">Select Grade</option>
+                    <option value="2">2nd Grade</option>
+                    <option value="3">3rd Grade</option>
+                    <option value="4">4th Grade</option>
+                    <option value="5">5th Grade</option>
+                    <option value="6">6th Grade</option>
+                    <option value="7">7th Grade</option>
+                    <option value="8">8th Grade</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender <span class="required">*</span></label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Boys">Boys</option>
+                    <option value="Girls">Girls</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ranking">Team Ranking (1=beginner, 10=advanced) <span class="required">*</span></label>
+                <select id="ranking" name="ranking" required>
+                    <option value="">Select Ranking</option>
+                    <option value="1">1 - Beginner</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5 - Average</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10 - Advanced</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="coachName">Coach Name <span class="required">*</span></label>
+                <input type="text" id="coachName" name="coachName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="coachEmail">Coach Email <span class="required">*</span></label>
+                <input type="email" id="coachEmail" name="coachEmail" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gamesRequested">Number of Games Requested <span class="required">*</span></label>
+                <select id="gamesRequested" name="gamesRequested" required>
+                    <option value="">Select Number</option>
+                    <option value="1">1 game</option>
+                    <option value="2">2 games</option>
+                    <option value="3">3 games</option>
+                    <option value="4">4 games</option>
+                    <option value="5">5 games</option>
+                    <option value="6">6 games</option>
+                    <option value="7">7 games</option>
+                    <option value="8">8 games</option>
+                    <option value="9">9 games</option>
+                    <option value="10">10 games</option>
+                    <option value="11">11 games</option>
+                    <option value="12">12 games</option>
+                    <option value="13">13 games</option>
+                    <option value="14">14 games</option>
+                    <option value="15">15 games</option>
+                    <option value="16">16 games</option>
+                    <option value="17">17 games</option>
+                    <option value="18">18 games</option>
+                    <option value="19">19 games</option>
+                    <option value="20">20 games</option>
+                    <option value="21">21 games</option>
+                    <option value="22">22 games</option>
+                    <option value="23">23 games</option>
+                    <option value="24">24 games</option>
+                    <option value="25">25 games</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="geoRegion">Geographic Region <span class="required">*</span></label>
+                <select id="geoRegion" name="geoRegion" required>
+                    <option value="">Select Region</option>
+                    <option value="North County">North County</option>
+                    <option value="St. Charles">St. Charles</option>
+                    <option value="South County">South County</option>
+                    <option value="West County">West County</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Section 2: Day Availability -->
+        <div class="section">
+            <h2>2. Day Availability</h2>
+            <p>Which days can your team play? <strong>Default: Can play anytime on selected days.</strong></p>
+
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="allowTuesday" name="allowDays" value="tuesday">
+                    <label for="allowTuesday">Tuesday (5PM-9PM)</label>
+                </div>
+                <div id="tuesdayRestrictions" style="display: none; margin-left: 20px;">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="tuesdayRestrictionsCheck" name="tuesdayRestrictionsCheck">
+                        <label for="tuesdayRestrictionsCheck">I have time restrictions</label>
+                    </div>
+                </div>
+                <div id="tuesdayTime" style="display: none; margin-left: 40px;">
+                    <select name="tuesdayStart" style="width: 100px;">
+                        <option value="">Start</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select> to 
+                    <select name="tuesdayEnd" style="width: 100px;">
+                        <option value="">End</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="allowThursday" name="allowDays" value="thursday">
+                    <label for="allowThursday">Thursday (5PM-9PM)</label>
+                </div>
+                <div id="thursdayRestrictions" style="display: none; margin-left: 20px;">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="thursdayRestrictionsCheck" name="thursdayRestrictionsCheck">
+                        <label for="thursdayRestrictionsCheck">I have time restrictions</label>
+                    </div>
+                </div>
+                <div id="thursdayTime" style="display: none; margin-left: 40px;">
+                    <select name="thursdayStart" style="width: 100px;">
+                        <option value="">Start</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select> to 
+                    <select name="thursdayEnd" style="width: 100px;">
+                        <option value="">End</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="allowFriday" name="allowDays" value="friday">
+                    <label for="allowFriday">Friday (5PM-9PM)</label>
+                </div>
+                <div id="fridayRestrictions" style="display: none; margin-left: 20px;">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="fridayRestrictionsCheck" name="fridayRestrictionsCheck">
+                        <label for="fridayRestrictionsCheck">I have time restrictions</label>
+                    </div>
+                </div>
+                <div id="fridayTime" style="display: none; margin-left: 40px;">
+                    <select name="fridayStart" style="width: 100px;">
+                        <option value="">Start</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select> to 
+                    <select name="fridayEnd" style="width: 100px;">
+                        <option value="">End</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="allowSaturday" name="allowDays" value="saturday">
+                    <label for="allowSaturday">Saturday (8AM-9PM)</label>
+                </div>
+                <div id="saturdayRestrictions" style="display: none; margin-left: 20px;">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="saturdayRestrictionsCheck" name="saturdayRestrictionsCheck">
+                        <label for="saturdayRestrictionsCheck">I have time restrictions</label>
+                    </div>
+                </div>
+                <div id="saturdayTime" style="display: none; margin-left: 40px;">
+                    <select name="saturdayStart" style="width: 100px;">
+                        <option value="">Start</option>
+                        <option value="08:00">8:00 AM</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select> to 
+                    <select name="saturdayEnd" style="width: 100px;">
+                        <option value="">End</option>
+                        <option value="08:00">8:00 AM</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="allowSunday" name="allowDays" value="sunday">
+                    <label for="allowSunday">Sunday (8AM-9PM)</label>
+                </div>
+                <div id="sundayRestrictions" style="display: none; margin-left: 20px;">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="sundayRestrictionsCheck" name="sundayRestrictionsCheck">
+                        <label for="sundayRestrictionsCheck">I have time restrictions</label>
+                    </div>
+                </div>
+                <div id="sundayTime" style="display: none; margin-left: 40px;">
+                    <select name="sundayStart" style="width: 100px;">
+                        <option value="">Start</option>
+                        <option value="08:00">8:00 AM</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select> to 
+                    <select name="sundayEnd" style="width: 100px;">
+                        <option value="">End</option>
+                        <option value="08:00">8:00 AM</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select>
+                </div>
+            </div>
+            <p><em>If no days are checked, we assume all days are available.</em></p>
+        </div>
+
+        <!-- Section 3: Date Restrictions -->
+        <div class="section">
+            <h2>3. Date Restrictions</h2>
+            
+            <div class="form-group">
+                <label>Unavailable Dates (dates you CANNOT play):</label>
+                <div id="unavailableDatesContainer">
+                    <div class="form-group">
+                        <input type="date" name="unavailableDate[]" style="width: 200px;">
+                        <button type="button" class="remove-button" onclick="removeUnavailableDate(this)">Remove</button>
+                    </div>
+                </div>
+                <button type="button" class="add-button" onclick="addUnavailableDate()">+ Add Another Unavailable Date</button>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="availableDatesOnly" name="availableDatesOnly">
+                    <label for="availableDatesOnly">I can ONLY play on specific dates (not just avoiding dates)</label>
+                </div>
+            </div>
+            
+            <div id="availableDatesSection" style="display: none;">
+                <div class="form-group">
+                    <label>Available Dates ONLY (ONLY dates you can play):</label>
+                    <div id="availableDatesContainer">
+                        <div class="form-group">
+                            <input type="date" name="availableDate[]" style="width: 200px;">
+                            <button type="button" class="remove-button" onclick="removeAvailableDate(this)" style="margin-left: 10px;">Remove</button>
+                            <div id="availableDateRestrictions0" style="display: none; margin-left: 20px;">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" name="availableDateRestrictionsCheck[]" onchange="toggleAvailableDateTimes(this, 0)">
+                                    <label>I have time restrictions for this date</label>
+                                </div>
+                            </div>
+                            <div id="availableDateTimes0" style="display: none; margin-left: 40px;">
+                                <select name="availableTimeStart[]" style="width: 120px;">
+                                    <option value="">Start Time</option>
+                                    <option value="08:00">8:00 AM</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                    <option value="17:00">5:00 PM</option>
+                                    <option value="18:00">6:00 PM</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                </select> to 
+                                <select name="availableTimeEnd[]" style="width: 120px;">
+                                    <option value="">End Time</option>
+                                    <option value="08:00">8:00 AM</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                    <option value="17:00">5:00 PM</option>
+                                    <option value="18:00">6:00 PM</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-button" onclick="addAvailableDate()">+ Add Another Available Date</button>
+                    <p><em>Leave time fields blank if available all day on that date.</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Multi-Game Preferences -->
+        <div class="section">
+            <h2>4. Multi-Game Preferences</h2>
+
+            <div class="form-group">
+                <label>Game Scheduling Preferences:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="radio" id="singleGames" name="gameScheduling" value="single" checked>
+                        <label for="singleGames">Prefer single games (default)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="radio" id="doubleheader" name="gameScheduling" value="doubleheader">
+                        <label for="doubleheader">Request doubleheader (2 games same day)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="radio" id="tripleheader" name="gameScheduling" value="tripleheader">
+                        <label for="tripleheader">Request tripleheader (3 games same day - with at least 1 hour break between one of the games)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Team Coordination -->
+        <div class="section">
+            <h2>5. Team Coordination</h2>
+
+            <div class="form-group">
+                <p><strong>Note:</strong> We automatically try to schedule teams with the same coach who coaches more than one team back-to-back at the same location to minimize your travel.</p>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="requestBackToBack" name="requestBackToBack">
+                    <label for="requestBackToBack">Request back-to-back games with another team (different coach)</label>
+                </div>
+            </div>
+
+            <div id="backToBackSection" style="display: none;">
+                <div class="form-group">
+                    <label for="backToBackTeam">Partner team name:</label>
+                    <input type="text" id="backToBackTeam" name="backToBackTeam" placeholder="Enter exact team name">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Additional Requests -->
+        <div class="section">
+            <h2>6. Additional Requests</h2>
+
+            <div class="form-group">
+                <label for="additionalNotes">Additional Notes:</label>
+                <textarea id="additionalNotes" name="additionalNotes" rows="4" placeholder="Any other special circumstances or requests not covered above" maxlength="500"></textarea>
+                <small>Use this for any special circumstances not covered in the sections above (500 character limit)</small>
+            </div>
+        </div>
+
+        <!-- Submit Section -->
+        <div class="section">
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="codeOfConduct" name="codeOfConduct" required>
+                    <label for="codeOfConduct">I acknowledge I have received the Code of Conduct and will distribute to parents <span class="required">*</span></label>
+                </div>
+            </div>
+
+            <button type="submit" style="background: #2c5aa0; color: white; padding: 15px 30px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer;">
+                Submit Registration
+            </button>
+        </div>
+    </form>
+
+    <script>
+        // Show/hide day time sections
+        document.addEventListener('change', function(e) {
+            // Day selection - show restrictions checkbox
+            if (e.target.name === 'allowDays') {
+                const day = e.target.value;
+                const restrictionsSection = document.getElementById(day + 'Restrictions');
+                if (restrictionsSection) {
+                    restrictionsSection.style.display = e.target.checked ? 'block' : 'none';
+                    // Hide time section if day is unchecked
+                    if (!e.target.checked) {
+                        const timeSection = document.getElementById(day + 'Time');
+                        if (timeSection) timeSection.style.display = 'none';
+                        // Uncheck restrictions checkbox
+                        const restrictionsCheck = document.getElementById(day + 'RestrictionsCheck');
+                        if (restrictionsCheck) restrictionsCheck.checked = false;
+                    }
+                }
+            }
+
+            // Time restrictions checkboxes - show time selectors
+            if (e.target.name && e.target.name.endsWith('RestrictionsCheck')) {
+                const day = e.target.name.replace('RestrictionsCheck', '');
+                const timeSection = document.getElementById(day + 'Time');
+                if (timeSection) {
+                    timeSection.style.display = e.target.checked ? 'block' : 'none';
+                }
+            }
+
+            // Available dates only section
+            if (e.target.name === 'availableDatesOnly') {
+                document.getElementById('availableDatesSection').style.display = 
+                    e.target.checked ? 'block' : 'none';
+            }
+            
+            // Back-to-back section
+            if (e.target.name === 'requestBackToBack') {
+                document.getElementById('backToBackSection').style.display = 
+                    e.target.checked ? 'block' : 'none';
+            }
+        });
+
+        // Dynamic date functions
+        function addUnavailableDate() {
+            const container = document.getElementById('unavailableDatesContainer');
+            const div = document.createElement('div');
+            div.className = 'form-group';
+            div.innerHTML = `
+                <input type="date" name="unavailableDate[]" style="width: 200px;">
+                <button type="button" class="remove-button" onclick="removeUnavailableDate(this)">Remove</button>
+            `;
+            container.appendChild(div);
+        }
+
+        function removeUnavailableDate(button) {
+            button.parentElement.remove();
+        }
+
+        function addAvailableDate() {
+            const container = document.getElementById('availableDatesContainer');
+            const index = container.children.length;
+            const div = document.createElement('div');
+            div.className = 'form-group';
+            div.innerHTML = `
+                <input type="date" name="availableDate[]" style="width: 200px;">
+                <button type="button" class="remove-button" onclick="removeAvailableDate(this)" style="margin-left: 10px;">Remove</button>
+                <div id="availableDateRestrictions${index}" style="display: none; margin-left: 20px;">
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="availableDateRestrictionsCheck[]" onchange="toggleAvailableDateTimes(this, ${index})">
+                        <label>I have time restrictions for this date</label>
+                    </div>
+                </div>
+                <div id="availableDateTimes${index}" style="display: none; margin-left: 40px;">
+                    <select name="availableTimeStart[]" style="width: 120px;">
+                        <option value="">Start Time</option>
+                        <option value="08:00">8:00 AM</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                    </select> to 
+                    <select name="availableTimeEnd[]" style="width: 120px;">
+                        <option value="">End Time</option>
+                        <option value="08:00">8:00 AM</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                    </select>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function removeAvailableDate(button) {
+            button.parentElement.remove();
+        }
+
+        function toggleAvailableDateTimes(checkbox, index) {
+            const timeSection = document.getElementById('availableDateTimes' + index);
+            if (timeSection) {
+                timeSection.style.display = checkbox.checked ? 'block' : 'none';
+            }
+        }
+
+        // Handle date input changes to show restrictions checkbox
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'availableDate[]') {
+                const formGroup = e.target.closest('.form-group');
+                const restrictionsDiv = formGroup.querySelector('[id^="availableDateRestrictions"]');
+                if (restrictionsDiv && e.target.value) {
+                    restrictionsDiv.style.display = 'block';
+                } else if (restrictionsDiv && !e.target.value) {
+                    restrictionsDiv.style.display = 'none';
+                    // Hide time section and uncheck restrictions
+                    const timesDiv = formGroup.querySelector('[id^="availableDateTimes"]');
+                    if (timesDiv) timesDiv.style.display = 'none';
+                    const restrictionsCheck = restrictionsDiv.querySelector('input[type="checkbox"]');
+                    if (restrictionsCheck) restrictionsCheck.checked = false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
